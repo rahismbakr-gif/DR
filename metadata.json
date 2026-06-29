@@ -1,0 +1,8 @@
+{
+  "name": "DURUB",
+  "description": "Premium, minimalist men's fashion e-commerce boutique featuring curated modern styles, interactive cart and secure checkout, customer accounts, order tracking, and an integrated no-code content management system (CMS) dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

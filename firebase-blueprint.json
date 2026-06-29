@@ -1,0 +1,115 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A luxury item available for purchase",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "price": { "type": "number" },
+        "originalPrice": { "type": "number" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "images": { "type": "array" },
+        "sizes": { "type": "array" },
+        "colors": { "type": "array" },
+        "inventory": { "type": "number" },
+        "isNew": { "type": "boolean" },
+        "isBestSeller": { "type": "boolean" },
+        "featured": { "type": "boolean" }
+      },
+      "required": ["id", "name", "price", "description", "category", "images", "sizes", "colors", "inventory"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "An order submitted by a customer",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerEmail": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "shippingAddress": { "type": "string" },
+        "city": { "type": "string" },
+        "zipCode": { "type": "string" },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "total": { "type": "number" },
+        "date": { "type": "string" },
+        "status": { "type": "string" },
+        "trackingNumber": { "type": "string" },
+        "couponApplied": { "type": "string" }
+      },
+      "required": ["id", "customerName", "customerEmail", "customerPhone", "shippingAddress", "city", "zipCode", "items", "subtotal", "discount", "total", "date", "status"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "A customer profile tracking history",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "address": { "type": "string" },
+        "orders": { "type": "array" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "name", "email", "phone", "address", "orders", "createdAt"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "A promo/discount code",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "code": { "type": "string" },
+        "type": { "type": "string" },
+        "value": { "type": "number" },
+        "minSpend": { "type": "number" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["id", "code", "type", "value", "active"]
+    },
+    "CMSContent": {
+      "title": "CMSContent",
+      "description": "Editable homepage content, stories, banners, FAQs",
+      "type": "object",
+      "properties": {
+        "hero": { "type": "object" },
+        "promoMessage": { "type": "string" },
+        "collectionBanners": { "type": "object" },
+        "aboutStory": { "type": "string" },
+        "aboutImage": { "type": "string" },
+        "faqs": { "type": "array" },
+        "privacyPolicy": { "type": "string" },
+        "termsOfService": { "type": "string" }
+      },
+      "required": ["hero", "promoMessage", "collectionBanners", "aboutStory", "aboutImage", "faqs", "privacyPolicy", "termsOfService"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Collection of available catalog products"
+    },
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "Collection of placed transaction orders"
+    },
+    "/customers/{customerId}": {
+      "schema": "Customer",
+      "description": "Collection of customer accounts"
+    },
+    "/coupons/{couponId}": {
+      "schema": "Coupon",
+      "description": "Collection of active promotional discount codes"
+    },
+    "/cms/{cmsId}": {
+      "schema": "CMSContent",
+      "description": "CMS custom landing configurations"
+    }
+  }
+}
